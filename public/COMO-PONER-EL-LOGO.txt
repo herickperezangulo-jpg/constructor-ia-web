@@ -1,0 +1,20 @@
+CÓMO PONER TU LOGO EN LA WEB
+============================
+
+El header usa la imagen:  public/logo-mark.png
+
+PASOS:
+1. De tu imagen de marca, recorta SOLO el emblema (el robot + edificio
+   holográfico dentro del anillo). Sin el texto "CONSTRUCTOR IA", porque
+   la web ya escribe ese texto al lado.
+2. Guárdalo como PNG cuadrado (ideal 256x256 o 512x512, fondo transparente
+   o el mismo azul oscuro) con el nombre EXACTO:
+       logo-mark.png
+3. Colócalo en esta carpeta:  constructor-ia-web/public/logo-mark.png
+4. Recarga la página (Ctrl+F5). El emblema aparecerá automáticamente.
+
+Mientras no exista el archivo, se muestra el ícono vectorial de reserva
+(el triángulo), así el header nunca se ve roto.
+
+¿Prefieres usar la imagen COMPLETA (con texto) como logo único?
+Avísame y ajusto el componente para quitar el texto duplicado.

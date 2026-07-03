@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(800px circle at 15% -10%, rgba(59, 130, 246, 0.12), transparent 55%),
+    radial-gradient(700px circle at 90% 0%, rgba(34, 211, 238, 0.08), transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #05070d; }
+::-webkit-scrollbar-thumb { background: #1b2436; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #26324a; }
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .glass {
+    @apply border border-line/80 bg-elevated/60 backdrop-blur-xl;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-elevated/70 shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs font-medium text-muted;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface/60 px-4 py-2.5 text-sm text-ink outline-none placeholder:text-faint focus:border-cyan/60;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/60 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn text-base bg-gradient-to-r from-cyan to-neon text-[#04121a] shadow-glow hover:brightness-110 hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface/50 text-ink hover:border-cyan/50 hover:text-white;
+  }
+  .btn-ia {
+    @apply btn bg-ia/15 text-ia border border-ia/40 hover:bg-ia/25;
+  }
+
+  .title-gradient {
+    @apply bg-gradient-to-br from-white via-white to-cyan-soft bg-clip-text text-transparent;
+  }
+
+  .link-muted {
+    @apply text-muted transition-colors hover:text-ink;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .grid-bg {
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(148, 163, 184, 0.05) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(148, 163, 184, 0.05) 40px);
+  }
+}

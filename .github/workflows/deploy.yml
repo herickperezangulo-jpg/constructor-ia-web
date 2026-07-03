@@ -1,0 +1,46 @@
+name: Deploy a Google Cloud Run
+
+# Despliega automáticamente al hacer push a main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  SERVICE: constructor-ia
+  REGION: us-central1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # para autenticación federada (Workload Identity)
+    steps:
+      - uses: actions/checkout@v4
+
+      # Autenticación con Google Cloud (Workload Identity Federation recomendado)
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      # Build + push de la imagen con Cloud Build
+      - name: Build & push image
+        run: |
+          gcloud builds submit --tag "$REGION-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/constructor-ia/app:${{ github.sha }}"
+
+      # Deploy a Cloud Run (los secretos se leen desde Secret Manager)
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy "$SERVICE" \
+            --image "$REGION-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/constructor-ia/app:${{ github.sha }}" \
+            --region "$REGION" \
+            --platform managed \
+            --allow-unauthenticated \
+            --port 3000 \
+            --set-env-vars "USE_MOCK=false,NEXT_PUBLIC_APP_URL=${{ secrets.APP_URL }}" \
+            --set-secrets "GEMINI_API_KEY=GEMINI_API_KEY:latest,SUPABASE_SERVICE_ROLE_KEY=SUPABASE_SERVICE_ROLE_KEY:latest,NEXT_PUBLIC_SUPABASE_URL=SUPABASE_URL:latest,NEXT_PUBLIC_SUPABASE_ANON_KEY=SUPABASE_ANON_KEY:latest"

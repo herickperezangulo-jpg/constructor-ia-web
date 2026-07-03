@@ -1,0 +1,51 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Constructor IA">
+  <defs>
+    <linearGradient id="ciaStroke" x1="12" y1="10" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67e8f9"/>
+      <stop offset="0.55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="ciaBg" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#0c1a33"/>
+      <stop offset="1" stop-color="#05070d"/>
+    </radialGradient>
+    <filter id="ciaGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.1" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- fondo -->
+  <rect width="64" height="64" rx="16" fill="url(#ciaBg)"/>
+
+  <!-- anillo luminoso -->
+  <circle cx="32" cy="32" r="22" stroke="url(#ciaStroke)" stroke-width="2.4" opacity="0.9" filter="url(#ciaGlow)"/>
+
+  <!-- base tipo plano/grid -->
+  <g stroke="#22d3ee" stroke-width="1.1" opacity="0.55" stroke-linecap="round">
+    <line x1="19" y1="45" x2="45" y2="45"/>
+    <line x1="23" y1="48" x2="41" y2="48"/>
+  </g>
+
+  <!-- rascacielos wireframe -->
+  <g stroke="url(#ciaStroke)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" filter="url(#ciaGlow)">
+    <rect x="26" y="24" width="12" height="21"/>
+    <line x1="32" y1="24" x2="32" y2="45"/>
+    <line x1="26" y1="31" x2="38" y2="31"/>
+    <line x1="26" y1="38" x2="38" y2="38"/>
+    <!-- antena -->
+    <line x1="32" y1="24" x2="32" y2="18"/>
+  </g>
+
+  <!-- brazo robótico (sugerido) -->
+  <g stroke="url(#ciaStroke)" stroke-width="2.1" stroke-linecap="round" opacity="0.95" filter="url(#ciaGlow)">
+    <path d="M44 40 L41 32 L36 28"/>
+  </g>
+
+  <!-- nodo IA -->
+  <circle cx="32" cy="17" r="2.3" fill="#34d399" filter="url(#ciaGlow)"/>
+  <circle cx="44" cy="40" r="1.8" fill="#22d3ee" filter="url(#ciaGlow)"/>
+</svg>
